@@ -72,6 +72,7 @@ let currentCorrectness = null;
 let showUploadPanel = false;
 const uploadPanel = document.querySelector(".upload-panel");
 const uploadGrid = document.querySelector(".upload-grid");
+const cardStage = document.querySelector(".card-stage");
 const deleteDeckBtn = document.getElementById("delete-deck-btn");
 const finishUploadBtn = document.getElementById("finish-upload-btn");
 
@@ -181,9 +182,11 @@ function renderCard() {
     if (showUploadPanel) {
       uploadPanel.classList.remove("hidden");
       uploadGrid.classList.remove("hidden");
+      cardStage.classList.add("hidden");
     } else {
       uploadPanel.classList.add("hidden");
       uploadGrid.classList.add("hidden");
+      cardStage.classList.remove("hidden");
     }
     return;
   }
@@ -191,9 +194,11 @@ function renderCard() {
   if (showUploadPanel) {
     uploadPanel.classList.remove("hidden");
     uploadGrid.classList.remove("hidden");
+    cardStage.classList.add("hidden");
   } else {
     uploadPanel.classList.add("hidden");
     uploadGrid.classList.add("hidden");
+    cardStage.classList.remove("hidden");
   }
 
   const card = cards[currentIndex];

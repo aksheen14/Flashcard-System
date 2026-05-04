@@ -125,6 +125,10 @@ body {
   display: none;
 }
 
+.hidden {
+  display: none !important;
+}
+
 .upload-grid {
   display: grid;
   gap: 18px;
