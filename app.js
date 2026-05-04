@@ -208,7 +208,6 @@ function renderCard() {
   deleteButton.disabled = false;
   confidencePanel.classList.add("hidden");
   currentCorrectness = null;
-  sessionNote.textContent = "Did you get it right? Select Yes or No.";
 
   if (isBackVisible) {
     cardState.textContent = "Back";
