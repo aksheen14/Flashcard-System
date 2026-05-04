@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flashcard Memorizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero-panel">
+        <div class="hero-copy">
+          <p class="eyebrow">Flashcard Memorizer</p>
+          <h1>Turn your study deck into a smart and continuous review flow.</h1>
+          <p class="hero-text">
+            Got some terms that are hard to remember? Use flashcard memorizer to flip cards, rate each answer, and see how a review session can feel smooth and intentional.
+          </p>
+        </div>
+
+        <div class="card-stage">
+          <div class="deck-selector">
+            <label for="deck-select">Deck:</label>
+            <select id="deck-select"></select>
+            <button id="new-deck-btn" class="deck-button">+ New</button>
+          </div>
+
+          <div class="card-meta">
+            <div>
+              <span class="meta-label">Deck</span>
+              <strong id="deck-name">Spanish Basics</strong>
+            </div>
+            <div>
+              <span class="meta-label">Progress</span>
+              <strong id="progress-label">1 / 5</strong>
+            </div>
+          </div>
+
+          <article class="flashcard" id="flashcard">
+            <div class="flashcard-head">
+              <span class="pill" id="difficulty-pill">Easy</span>
+              <div class="flashcard-buttons">
+                <button class="delete-button" id="delete-button" title="Delete this card">🗑</button>
+                <button class="flip-button" id="flip-button">Flip</button>
+              </div>
+            </div>
+
+            <div class="flashcard-body">
+              <p class="card-state" id="card-state">Front</p>
+              <h2 id="card-text">What is the Spanish word for “apple”?</h2>
+            </div>
+
+            <footer class="flashcard-footer">
+              <p id="card-subtitle">Ready to review this card?</p>
+            </footer>
+          </article>
+
+          <div class="rating-grid">
+            <button class="rating-button rating-hard" data-rating="hard">Didn't get it</button>
+            <button class="rating-button rating-medium" data-rating="medium">Got it</button>
+            <button class="rating-button rating-easy" data-rating="easy">Got it easily</button>
+          </div>
+
+          <div class="session-note" id="session-note">
+            Tip: Use this UI to design the experience. The backend connection can be wired later with<br />`/review` and `/submit` endpoints.
+          </div>
+
+          <section class="upload-panel">
+            <div class="upload-header">
+              <div>
+                <p class="eyebrow">Add custom cards</p>
+                <h2>Upload your own deck or add cards manually.</h2>
+              </div>
+              <p class="upload-description">
+                Use JSON upload for larger sets, or add a single card to test the experience immediately.
+              </p>
+            </div>
+
+            <div class="upload-grid">
+              <div class="upload-card">
+                <label class="upload-label" for="file-input">Upload JSON file: </label>
+                <input id="file-input" type="file" accept="application/json" />
+                <p class="hint">The file should contain an array of objects with `front`, `back`, and optional `difficulty` / `note` fields.</p>
+              </div>
+
+              <form class="upload-card" id="manual-form">
+                <label class="upload-label" for="front-input">Front prompt: </label>
+                <input id="front-input" type="text" placeholder="Enter the question or prompt" required />
+
+                <label class="upload-label" for="back-input">Back answer: </label>
+                <input id="back-input" type="text" placeholder="Enter the answer" required />
+
+                <label class="upload-label" for="note-input">Note (optional): </label>
+                <input id="note-input" type="text" placeholder="Extra hint or explanation" />
+
+                <label class="upload-label" for="difficulty-input">Difficulty</label>
+                <select id="difficulty-input">
+                  <option>Easy</option>
+                  <option>Medium</option>
+                  <option>Hard</option>
+                </select>
+
+                <button class="primary-button" type="submit">Add card</button>
+              </form>
+            </div>
+
+            <p class="upload-message" id="upload-message">You can upload a JSON deck or add cards one at a time.</p>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
