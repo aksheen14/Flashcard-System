@@ -24,17 +24,11 @@
               <h2>Upload your own deck or add cards manually.</h2>
             </div>
             <p class="upload-description">
-              Use JSON upload for larger sets, or add a single card to test the experience immediately.
+              Add cards manually to build your deck.
             </p>
           </div>
 
           <div class="upload-grid hidden">
-            <div class="upload-card">
-              <label class="upload-label" for="file-input">Upload JSON file: </label>
-              <input id="file-input" type="file" accept="application/json" />
-              <p class="hint">The file should contain an array of objects with `front`, `back`, and optional `difficulty` / `note` fields.</p>
-            </div>
-
             <form class="upload-card" id="manual-form">
               <label class="upload-label" for="front-input">Front prompt: </label>
               <input id="front-input" type="text" placeholder="Enter the question or prompt" required />
@@ -56,7 +50,7 @@
             </form>
           </div>
 
-          <p class="upload-message" id="upload-message">You can upload a JSON deck or add cards one at a time.</p>
+          <p class="upload-message" id="upload-message">Add cards one at a time using the form below.</p>
           <button id="finish-upload-btn" class="primary-button finish-button" type="button">Finish</button>
         </section>
 

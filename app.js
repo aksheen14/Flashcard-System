@@ -57,7 +57,6 @@ const ratingButtons = document.querySelectorAll(".rating-button");
 const sessionNote = document.getElementById("session-note");
 const correctBtn = document.querySelector(".correct-btn");
 const incorrectBtn = document.querySelector(".incorrect-btn");
-const fileInput = document.getElementById("file-input");
 const uploadMessage = document.getElementById("upload-message");
 const manualForm = document.getElementById("manual-form");
 const frontInput = document.getElementById("front-input");
@@ -299,29 +298,6 @@ function addCards(newCards) {
   showUploadMessage("Added " + validCards.length + " new card" + (validCards.length === 1 ? "" : "s") + ".", "success");
 }
 
-fileInput.addEventListener("change", function(event) {
-  const file = event.target.files?.[0];
-  if (!file) return;
-
-  if (!file.type.includes("json") && !file.name.endsWith(".json")) {
-    showUploadMessage("Please upload a JSON file.", "error");
-    event.target.value = "";
-    return;
-  }
-
-  const reader = new FileReader();
-  reader.onload = function() {
-    try {
-      const data = JSON.parse(reader.result);
-      const cardsToAdd = Array.isArray(data) ? data : [data];
-      addCards(cardsToAdd);
-    } catch {
-      showUploadMessage("Invalid JSON file. Please upload a valid array of cards.", "error");
-    }
-    event.target.value = "";
-  };
-  reader.readAsText(file);
-});
 
 manualForm.addEventListener("submit", function(event) {
   event.preventDefault();
