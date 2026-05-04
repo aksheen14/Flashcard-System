@@ -55,6 +55,8 @@ const flipButton = document.getElementById("flip-button");
 const deleteButton = document.getElementById("delete-button");
 const ratingButtons = document.querySelectorAll(".rating-button");
 const sessionNote = document.getElementById("session-note");
+const correctBtn = document.querySelector(".correct-btn");
+const incorrectBtn = document.querySelector(".incorrect-btn");
 const fileInput = document.getElementById("file-input");
 const uploadMessage = document.getElementById("upload-message");
 const manualForm = document.getElementById("manual-form");
@@ -65,6 +67,13 @@ const difficultyInput = document.getElementById("difficulty-input");
 const deckSelect = document.getElementById("deck-select");
 const newDeckBtn = document.getElementById("new-deck-btn");
 const deckName = document.getElementById("deck-name");
+const confidencePanel = document.querySelector(".confidence-panel");
+let currentCorrectness = null;
+let showUploadPanel = false;
+const uploadPanel = document.querySelector(".upload-panel");
+const uploadGrid = document.querySelector(".upload-grid");
+const deleteDeckBtn = document.getElementById("delete-deck-btn");
+const finishUploadBtn = document.getElementById("finish-upload-btn");
 
 function getCurrentDeck() {
   return decks[currentDeckId] || null;
@@ -113,6 +122,7 @@ function switchDeck(deckId) {
   currentDeckId = deckId;
   currentIndex = 0;
   isBackVisible = false;
+  showUploadPanel = false;
   saveDecks();
   updateDeckSelector();
   deckName.textContent = getCurrentDeck().name;
@@ -132,6 +142,7 @@ function createNewDeck() {
   currentDeckId = id;
   currentIndex = 0;
   isBackVisible = false;
+  showUploadPanel = true;
   saveDecks();
   updateDeckSelector();
   deckName.textContent = name;
@@ -166,7 +177,23 @@ function renderCard() {
     cardSubtitle.textContent = "You can also connect this UI to a backend later.";
     ratingButtons.forEach(function(button) { button.disabled = true; });
     deleteButton.disabled = true;
+    confidencePanel.classList.add("hidden");
+    if (showUploadPanel) {
+      uploadPanel.classList.remove("hidden");
+      uploadGrid.classList.remove("hidden");
+    } else {
+      uploadPanel.classList.add("hidden");
+      uploadGrid.classList.add("hidden");
+    }
     return;
+  }
+
+  if (showUploadPanel) {
+    uploadPanel.classList.remove("hidden");
+    uploadGrid.classList.remove("hidden");
+  } else {
+    uploadPanel.classList.add("hidden");
+    uploadGrid.classList.add("hidden");
   }
 
   const card = cards[currentIndex];
@@ -174,6 +201,9 @@ function renderCard() {
   difficultyPill.textContent = card.difficulty;
   ratingButtons.forEach(function(button) { button.disabled = false; });
   deleteButton.disabled = false;
+  confidencePanel.classList.add("hidden");
+  currentCorrectness = null;
+  sessionNote.textContent = "Did you get it right? Select Yes or No.";
 
   if (isBackVisible) {
     cardState.textContent = "Back";
@@ -260,6 +290,7 @@ function addCards(newCards) {
   saveDecks();
   currentIndex = cards.length - validCards.length;
   isBackVisible = false;
+  showUploadPanel = true;
   renderCard();
   showUploadMessage("Added " + validCards.length + " new card" + (validCards.length === 1 ? "" : "s") + ".", "success");
 }
@@ -313,19 +344,48 @@ deleteButton.addEventListener("click", deleteCard);
 
 ratingButtons.forEach(function(button) {
   button.addEventListener("click", function() {
+    if (currentCorrectness === null) {
+      sessionNote.textContent = "First tell me if you got it right, then choose your confidence level.";
+      return;
+    }
+
     const rating = button.dataset.rating;
     const cards = getCurrentCards();
     const card = cards[currentIndex];
     card.lastRating = rating;
+    card.correct = currentCorrectness;
 
-    sessionNote.textContent = 'Rated "' + rating + '" for: ' + card.front;
+    sessionNote.textContent =
+      'Marked correct and rated "' + rating + '" for: ' + card.front;
+
     saveDecks();
+    currentCorrectness = null;
+    confidencePanel.classList.add("hidden");
 
     setTimeout(function() {
       nextCard();
-      sessionNote.textContent = "Use the buttons to rate the review and keep the session moving.";
+      sessionNote.textContent = "Did you get it right? Select Yes or No.";
     }, 450);
   });
+});
+
+correctBtn.addEventListener("click", function() {
+  currentCorrectness = true;
+  confidencePanel.classList.remove("hidden");
+  sessionNote.textContent = "Great! Now select your confidence level.";
+});
+
+incorrectBtn.addEventListener("click", function() {
+  currentCorrectness = false;
+  const cards = getCurrentCards();
+  const card = cards[currentIndex];
+  card.correct = false;
+  sessionNote.textContent = 'Marked incorrect for: ' + card.front;
+  saveDecks();
+  setTimeout(function() {
+    nextCard();
+    sessionNote.textContent = "Did you get it right? Select Yes or No.";
+  }, 450);
 });
 
 deckSelect.addEventListener("change", function(e) {
@@ -333,6 +393,15 @@ deckSelect.addEventListener("change", function(e) {
 });
 
 newDeckBtn.addEventListener("click", createNewDeck);
+
+finishUploadBtn.addEventListener("click", function() {
+  showUploadPanel = false;
+  renderCard();
+});
+
+deleteDeckBtn.addEventListener("click", function() {
+  deleteDeck(currentDeckId);
+});
 
 loadDecks();
 updateDeckSelector();
