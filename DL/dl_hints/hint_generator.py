@@ -167,14 +167,31 @@ class HintGenerator:
     def _get_model_pipeline(self) -> Callable[..., list[dict[str, Any]]]:
         if self._model_pipeline is None:
             try:
-                from transformers import pipeline
+                from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
             except ImportError as error:
                 raise ImportError(
                     "Install DL dependencies with `pip install -r DL/requirements.txt` "
                     "to run transformer-based hint generation."
                 ) from error
 
-            self._model_pipeline = pipeline("text2text-generation", model=self.model_name)
+            tokenizer = AutoTokenizer.from_pretrained(self.model_name)
+            model = AutoModelForSeq2SeqLM.from_pretrained(self.model_name)
+
+            def generate_with_model(
+                model_prompt: str,
+                max_new_tokens: int = 180,
+                do_sample: bool = False,
+            ) -> list[dict[str, str]]:
+                inputs = tokenizer(model_prompt, return_tensors="pt", truncation=True)
+                outputs = model.generate(
+                    **inputs,
+                    max_new_tokens=max_new_tokens,
+                    do_sample=do_sample,
+                )
+                generated_text = tokenizer.decode(outputs[0], skip_special_tokens=True)
+                return [{"generated_text": generated_text}]
+
+            self._model_pipeline = generate_with_model
 
         return self._model_pipeline
 

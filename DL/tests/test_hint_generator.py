@@ -5,7 +5,7 @@ from dl_hints import ContextCard, FlashcardPrompt, HintGenerator
 
 class HintGeneratorTest(unittest.TestCase):
     def test_generates_progressive_hints(self):
-        generator = HintGenerator()
+        generator = HintGenerator(use_model=False)
         prompt = FlashcardPrompt(
             question="What process do plants use to convert sunlight into energy?",
             answer="photosynthesis",
@@ -79,7 +79,7 @@ class HintGeneratorTest(unittest.TestCase):
         self.assertIn("marked this card difficult", model_prompt)
 
     def test_rejects_invalid_difficulty(self):
-        generator = HintGenerator()
+        generator = HintGenerator(use_model=False)
         prompt = FlashcardPrompt(
             question="What process do plants use to convert sunlight into energy?",
             answer="photosynthesis",
@@ -90,7 +90,7 @@ class HintGeneratorTest(unittest.TestCase):
             generator.generate_hints(prompt)
 
     def test_rejects_empty_answer(self):
-        generator = HintGenerator()
+        generator = HintGenerator(use_model=False)
         prompt = FlashcardPrompt(question="What is the capital of France?", answer="")
 
         with self.assertRaises(ValueError):
